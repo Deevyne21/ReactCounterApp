@@ -8,6 +8,8 @@ export default function App() {
 
   const [step, setStep] = useState(1);
   const [history, setHistory] = useState([]);
+  const date = new Date("March 20 2026");
+  date.setDate(date.getDate() + count);
 
   useEffect(() => {
     localStorage.setItem("count", count);
@@ -72,6 +74,18 @@ export default function App() {
           >
             Reset
           </button>
+          <p>
+            {" "}
+            <span>
+              {" "}
+              {count === 0
+                ? "Today is "
+                : count > 0
+                  ? `${count} days from today is`
+                  : `${Math.abs(count)} days ago was `}
+            </span>
+            <span>{date.toDateString()}</span>
+          </p>
         </div>
 
         {/* History Section */}
